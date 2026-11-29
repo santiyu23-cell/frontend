@@ -1,0 +1,67 @@
+<div style="max-width: 900px; margin: 30px auto; font-family: Arial, sans-serif;">
+  <h2>Gestión de Herramientas</h2>
+
+  @if (mensajeError) {
+    <p style="color: #dc2626; background: #fef2f2; padding: 10px; border-radius: 4px;">{{ mensajeError }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: start;">
+    <div>
+      <input formControlName="codigo_serie" placeholder="Código de serie" style="padding: 8px;" />
+      @if (form.get('codigo_serie')?.invalid && form.get('codigo_serie')?.touched) {
+        <small style="display: block; color: #dc2626;">Mín. 3 caracteres</small>
+      }
+    </div>
+
+    <div>
+      <input formControlName="nombre" placeholder="Nombre de herramienta" style="padding: 8px;" />
+      @if (form.get('nombre')?.invalid && form.get('nombre')?.touched) {
+        <small style="display: block; color: #dc2626;">Mín. 3 caracteres</small>
+      }
+    </div>
+
+    <select formControlName="estado" style="padding: 8px;">
+      <option value="Disponible">Disponible</option>
+      <option value="En Uso">En Uso</option>
+      <option value="Calibración">Calibración</option>
+    </select>
+
+    <button type="submit" [disabled]="form.invalid"
+      style="padding: 8px 14px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      {{ editandoId ? 'Actualizar' : 'Agregar' }}
+    </button>
+
+    @if (editandoId) {
+      <button type="button" (click)="cancelarEdicion()" style="padding: 8px 14px; cursor: pointer;">
+        Cancelar
+      </button>
+    }
+  </form>
+
+  <table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead style="background: #0c4a6e; color: white;">
+      <tr>
+        <th>ID</th>
+        <th>Código Serie</th>
+        <th>Nombre</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (h of herramientas; track h.id_herramienta) {
+        <tr>
+          <td>{{ h.id_herramienta }}</td>
+          <td>{{ h.codigo_serie }}</td>
+          <td>{{ h.nombre }}</td>
+          <td>{{ h.estado }}</td>
+          <td>
+            <button (click)="seleccionarParaEditar(h)" style="margin-right: 6px; cursor: pointer;">Editar</button>
+            <button (click)="eliminar(h.id_herramienta)" style="color: #dc2626; cursor: pointer;">Eliminar</button>
+          </td>
+          
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

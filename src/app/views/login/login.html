@@ -1,0 +1,30 @@
+<div style="max-width: 380px; margin: 60px auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: Arial, sans-serif;">
+  <h2 style="text-align: center; color: #0c4a6e;">Iniciar Sesión</h2>
+
+  <form [formGroup]="form" (ngSubmit)="iniciarSesion()">
+    <div style="margin-bottom: 14px;">
+      <label for="usuario" style="display: block; margin-bottom: 4px;">Usuario</label>
+      <input id="usuario" type="text" formControlName="usuario" style="width: 100%; padding: 8px; box-sizing: border-box;" />
+      @if (form.get('usuario')?.invalid && form.get('usuario')?.touched) {
+        <small style="color: #dc2626;">El usuario es obligatorio.</small>
+      }
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <label for="password" style="display: block; margin-bottom: 4px;">Contraseña</label>
+      <input id="password" type="password" formControlName="password" style="width: 100%; padding: 8px; box-sizing: border-box;" />
+      @if (form.get('password')?.invalid && form.get('password')?.touched) {
+        <small style="color: #dc2626;">Mínimo 4 caracteres.</small>
+      }
+    </div>
+
+    @if (errorMsg) {
+      <p style="color: #dc2626; background: #fef2f2; padding: 8px; border-radius: 4px; font-size: 14px;">{{ errorMsg }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid"
+      style="width: 100%; padding: 10px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Entrar
+    </button>
+  </form>
+</div>

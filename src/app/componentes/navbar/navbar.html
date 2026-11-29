@@ -1,0 +1,14 @@
+<nav style="background-color: #0c4a6e; color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;">
+  <div style="display: flex; gap: 20px; align-items: center;">
+    <strong style="font-size: 18px;">PAÑOL DE AVIACIÓN</strong>
+    @if (auth.estaAutenticado()) {
+      <a routerLink="/herramientas" style="color: #e0f2fe; text-decoration: none;">Herramientas</a>
+    }
+  </div>
+
+  @if (auth.estaAutenticado()) {
+    <button (click)="cerrarSesion()" style="background: #dc2626; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+      Cerrar Sesión
+    </button>
+  }
+</nav>
